@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANT'S BURGER</title>
+<style>
+body {font-family: Arial; margin:0; background:#0f0f0f; color:#fff;}
+header {background:#c40000; padding:15px; text-align:center; font-size:24px; font-weight:bold;}
+.container {padding:20px; max-width:900px; margin:auto;}
+.card {background:#1c1c1c; padding:20px; margin-bottom:15px; border-radius:12px; display:flex; justify-content:space-between; align-items:center;}
+button {background:#ff0000; color:#fff; border:none; padding:10px 15px; border-radius:8px; cursor:pointer;}
+input, select {width:100%; padding:10px; margin:5px 0; border-radius:8px; border:none;}
+#finalizar {width:100%; font-size:16px;}
+</style>
+</head>
+<body>
+<header>🍔 SANT'S BURGER</header><div class="container">
+<h2>📍 Vitória do Xingu - PA</h2><h2>🍔 Cardápio</h2><div class="card">
+<span>X-Burguer - R$16</span>
+<button class="btn" data-nome="X-Burguer" data-preco="16">Adicionar</button>
+</div><div class="card">
+<span>X-Calabresa - R$18</span>
+<button class="btn" data-nome="X-Calabresa" data-preco="18">Adicionar</button>
+</div><div class="card">
+<span>X-Tudo - R$22</span>
+<button class="btn" data-nome="X-Tudo" data-preco="22">Adicionar</button>
+</div><h2>🥤 Bebidas</h2><div class="card">
+<span>Refrigerante Xingu 2L - R$5</span>
+<button class="bebida" data-nome="Refri Xingu 2L" data-preco="5">Adicionar</button>
+</div><div class="card">
+<span>Refrigerante Lata - R$4</span>
+<button class="bebida" data-nome="Refri Lata" data-preco="4">Adicionar</button>
+</div><h3>🛒 Seu Pedido:</h3>
+<ul id="lista"></ul>
+<h3>Total: R$ <span id="total">0</span></h3><h3>👤 Dados do Cliente</h3>
+<input id="nome" placeholder="Seu nome">
+<input id="endereco" placeholder="Endereço"><h3>💳 Forma de Pagamento</h3>
+<select id="pagamento">
+  <option>Pix</option>
+  <option>Dinheiro</option>
+  <option>Cartão</option>
+</select><input id="troco" placeholder="Troco para quanto? (se dinheiro)"><button id="finalizar">Finalizar Pedido</button>
+
+</div><script>
+let carrinho = [];
+let total = 0;
+
+// BOTÕES DE LANCHE
+document.querySelectorAll('.btn').forEach(botao => {
+  botao.addEventListener('click', () => {
+    let nome = botao.getAttribute('data-nome');
+    let preco = Number(botao.getAttribute('data-preco'));
+    carrinho.push(nome);
+    total += preco;
+    atualizar();
+  });
+});
+
+// BOTÕES DE BEBIDA
+document.querySelectorAll('.bebida').forEach(botao => {
+  botao.addEventListener('click', () => {
+    let nome = botao.getAttribute('data-nome');
+    let preco = Number(botao.getAttribute('data-preco'));
+    let sabor = prompt("Escolha o sabor: Laranja, Coca-Cola, Guaraná, Fanta Uva ou Pepsi");
+
+    if (sabor) {
+      carrinho.push(nome + " - " + sabor);
+      total += preco;
+      atualizar();
+    }
+  });
+});
+
+function atualizar() {
+  let lista = document.getElementById('lista');
+  lista.innerHTML = '';
+
+  carrinho.forEach(item => {
+    let li = document.createElement('li');
+    li.innerText = item;
+    lista.appendChild(li);
+  });
+
+  document.getElementById('total').innerText = total;
+}
+
+// FINALIZAR PEDIDO
+document.getElementById('finalizar').addEventListener('click', () => {
+  let nome = document.getElementById('nome').value;
+  let endereco = document.getElementById('endereco').value;
+  let pagamento = document.getElementById('pagamento').value;
+  let troco = document.getElementById('troco').value;
+
+  let mensagem = 🍔 *SANT'S BURGER*%0A%0A +
+  👤 Cliente: ${nome}%0A +
+  📍 Endereço: ${endereco}%0A%0A +
+  🛒 Pedido:%0A- ${carrinho.join('%0A- ')}%0A%0A +
+  💰 Total: R$${total}%0A +
+  💳 Pagamento: ${pagamento}%0A +
+  (pagamento === 'Dinheiro' ? 💵 Troco para: ${troco}%0A : '');
+
+  let numero = "5593991690572";
+  window.open(https://wa.me/${numero}?text=${mensagem});
+});
+</script></body>
+</html>
